@@ -7,8 +7,8 @@ import {
   LayoutGrid, List, Plus, Armchair, CheckCircle2,
   XCircle, Calendar, Sparkles, Users, Pencil, Trash2,
   Home, TreePine, Star, Wine, ChevronDown, X,
-  Loader2, AlertTriangle, Save, RefreshCw, Tag,
-  SlidersHorizontal, Circle
+  Loader2, AlertTriangle, Save, RefreshCw,
+  SlidersHorizontal
 } from 'lucide-react';
 
 const SECTIONS = ['indoor', 'outdoor', 'vip', 'bar'];
@@ -16,58 +16,67 @@ const STATUSES = ['available', 'occupied', 'reserved', 'cleaning'];
 
 const STATUS_CONFIG = {
   available: {
-    label: 'Available', bg: 'bg-emerald-50', border: 'border-emerald-300',
-    badge: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
-    cardBg: 'from-emerald-50 to-teal-50', dot: 'bg-emerald-500',
-    icon: CheckCircle2, iconColor: 'text-emerald-500', glow: 'shadow-emerald-100',
+    label: 'Available',
+    badge: 'text-emerald-700 bg-emerald-50 ring-1 ring-emerald-200',
+    dot: 'bg-emerald-500',
+    icon: CheckCircle2,
+    iconColor: 'text-emerald-500',
+    rowBg: '',
+    borderAccent: 'border-l-emerald-500',
+    statColor: 'text-emerald-600',
   },
   occupied: {
-    label: 'Occupied', bg: 'bg-red-50', border: 'border-red-300',
-    badge: 'bg-red-50 text-red-700 border border-red-200',
-    cardBg: 'from-red-50 to-rose-50', dot: 'bg-red-500',
-    icon: XCircle, iconColor: 'text-red-500', glow: 'shadow-red-100',
+    label: 'Occupied',
+    badge: 'text-red-700 bg-red-50 ring-1 ring-red-200',
+    dot: 'bg-red-500',
+    icon: XCircle,
+    iconColor: 'text-red-500',
+    rowBg: 'bg-red-50/40',
+    borderAccent: 'border-l-red-500',
+    statColor: 'text-red-600',
   },
   reserved: {
-    label: 'Reserved', bg: 'bg-amber-50', border: 'border-amber-300',
-    badge: 'bg-amber-50 text-amber-700 border border-amber-200',
-    cardBg: 'from-amber-50 to-yellow-50', dot: 'bg-amber-500',
-    icon: Calendar, iconColor: 'text-amber-500', glow: 'shadow-amber-100',
+    label: 'Reserved',
+    badge: 'text-amber-700 bg-amber-50 ring-1 ring-amber-200',
+    dot: 'bg-amber-500',
+    icon: Calendar,
+    iconColor: 'text-amber-500',
+    rowBg: 'bg-amber-50/30',
+    borderAccent: 'border-l-amber-500',
+    statColor: 'text-amber-600',
   },
   cleaning: {
-    label: 'Cleaning', bg: 'bg-blue-50', border: 'border-blue-300',
-    badge: 'bg-blue-50 text-blue-700 border border-blue-200',
-    cardBg: 'from-blue-50 to-cyan-50', dot: 'bg-blue-500',
-    icon: Sparkles, iconColor: 'text-blue-500', glow: 'shadow-blue-100',
+    label: 'Cleaning',
+    badge: 'text-blue-700 bg-blue-50 ring-1 ring-blue-200',
+    dot: 'bg-blue-400',
+    icon: Sparkles,
+    iconColor: 'text-blue-500',
+    rowBg: 'bg-blue-50/20',
+    borderAccent: 'border-l-blue-400',
+    statColor: 'text-blue-600',
   },
 };
 
 const SECTION_CONFIG = {
-  indoor:  { label: 'Indoor',  icon: Home,     color: 'text-slate-500',   bg: 'bg-slate-50'   },
-  outdoor: { label: 'Outdoor', icon: TreePine,  color: 'text-emerald-500', bg: 'bg-emerald-50' },
-  vip:     { label: 'VIP',     icon: Star,      color: 'text-amber-500',   bg: 'bg-amber-50'   },
-  bar:     { label: 'Bar',     icon: Wine,      color: 'text-purple-500',  bg: 'bg-purple-50'  },
-};
-
-const STAT_GRADIENTS = {
-  available: 'from-emerald-500 to-teal-500',
-  occupied:  'from-red-500 to-rose-500',
-  reserved:  'from-amber-500 to-yellow-500',
-  cleaning:  'from-blue-500 to-cyan-500',
+  indoor:  { label: 'Indoor',  icon: Home,     textColor: 'text-slate-600',   bg: 'bg-slate-100'   },
+  outdoor: { label: 'Outdoor', icon: TreePine,  textColor: 'text-emerald-700', bg: 'bg-emerald-100' },
+  vip:     { label: 'VIP',     icon: Star,      textColor: 'text-amber-700',   bg: 'bg-amber-100'   },
+  bar:     { label: 'Bar',     icon: Wine,      textColor: 'text-violet-700',  bg: 'bg-violet-100'  },
 };
 
 const EMPTY_FORM = { table_number: '', capacity: 4, section: 'indoor' };
 
-const inputClass = "w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 bg-white transition-all placeholder:text-gray-300 hover:border-gray-300";
-const selectClass = "w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 bg-white transition-all hover:border-gray-300 cursor-pointer appearance-none";
+const inputCls  = "w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition placeholder:text-gray-400 hover:border-gray-300";
+const selectCls = "w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition hover:border-gray-300 cursor-pointer appearance-none";
 
 export default function TablesPage() {
-  const [tables, setTables]       = useState([]);
-  const [loading, setLoading]     = useState(true);
-  const [showModal, setShowModal] = useState(false);
-  const [form, setForm]           = useState(EMPTY_FORM);
-  const [editId, setEditId]       = useState(null);
-  const [error, setError]         = useState('');
-  const [saving, setSaving]       = useState(false);
+  const [tables, setTables]               = useState([]);
+  const [loading, setLoading]             = useState(true);
+  const [showModal, setShowModal]         = useState(false);
+  const [form, setForm]                   = useState(EMPTY_FORM);
+  const [editId, setEditId]               = useState(null);
+  const [error, setError]                 = useState('');
+  const [saving, setSaving]               = useState(false);
   const [filterSection, setFilterSection] = useState('all');
   const [filterStatus, setFilterStatus]   = useState('all');
   const [viewMode, setViewMode]           = useState('grid');
@@ -80,7 +89,6 @@ export default function TablesPage() {
     setTables(Array.isArray(data) ? data : []);
     setLoading(false);
   };
-
   useEffect(() => { fetchTables(); }, []);
 
   const openAdd  = () => { setForm(EMPTY_FORM); setEditId(null); setError(''); setShowModal(true); };
@@ -110,24 +118,18 @@ export default function TablesPage() {
 
   const handleStatusChange = async (id, status) => {
     await fetch('/api/tables/status', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, status }),
     });
-    setStatusModal(null);
-    fetchTables();
+    setStatusModal(null); fetchTables();
   };
 
-  const filtered = tables.filter(t => {
-    const matchSection = filterSection === 'all' || t.section === filterSection;
-    const matchStatus  = filterStatus  === 'all' || t.status  === filterStatus;
-    return matchSection && matchStatus;
-  });
+  const filtered = tables.filter(t =>
+    (filterSection === 'all' || t.section === filterSection) &&
+    (filterStatus  === 'all' || t.status  === filterStatus)
+  );
 
-  const statsCounts = STATUSES.reduce((acc, s) => {
-    acc[s] = tables.filter(t => t.status === s).length;
-    return acc;
-  }, {});
+  const counts = STATUSES.reduce((a, s) => ({ ...a, [s]: tables.filter(t => t.status === s).length }), {});
 
   return (
     <>
@@ -135,157 +137,162 @@ export default function TablesPage() {
       <Layout>
         <div className="space-y-5">
 
-          {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          {/* ── Header ── */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center shadow-sm shadow-orange-200">
-                  <Armchair size={18} className="text-white" />
-                </div>
-                Table Management
-              </h1>
-              <p className="text-sm text-gray-400 mt-1 ml-11">{tables.length} tables configured across {SECTIONS.length} sections</p>
+              <p className="text-xs font-semibold tracking-widest text-orange-500 uppercase mb-1">Floor Plan</p>
+              <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Table Management</h1>
+              <p className="text-sm text-gray-400 mt-0.5">{tables.length} tables · {SECTIONS.length} sections</p>
             </div>
             <button onClick={openAdd}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-sm shadow-orange-200 hover:shadow-md active:scale-95 w-fit">
-              <Plus size={16} /> Add New Table
+              className="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-all active:scale-95 w-fit shadow-sm">
+              <Plus size={15} /> Add Table
             </button>
           </div>
 
-          {/* Stats */}
+          {/* ── Stats — clickable filters ── */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {STATUSES.map(s => {
-              const cfg = STATUS_CONFIG[s];
+              const cfg  = STATUS_CONFIG[s];
               const Icon = cfg.icon;
+              const active = filterStatus === s;
               return (
-                <div key={s} className={`rounded-2xl p-4 border ${cfg.bg} ${cfg.border} flex items-center gap-3.5`}>
-                  <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${STAT_GRADIENTS[s]} flex items-center justify-center flex-shrink-0 shadow-sm`}>
-                    <Icon size={18} className="text-white" />
-                  </div>
+                <button key={s}
+                  onClick={() => setFilterStatus(active ? 'all' : s)}
+                  className={`bg-white rounded-xl p-4 text-left flex items-center justify-between border-l-4 ${cfg.borderAccent} transition-all hover:shadow-md active:scale-[0.98] shadow-sm ${
+                    active ? 'ring-2 ring-gray-900 ring-offset-2' : 'border border-gray-100 border-l-4'
+                  }`}>
                   <div>
-                    <p className="text-2xl font-bold text-gray-800 leading-none">{statsCounts[s] || 0}</p>
-                    <p className="text-xs text-gray-500 mt-1 font-medium">{cfg.label}</p>
+                    <p className={`text-2xl font-bold leading-none ${cfg.statColor}`}>{counts[s] || 0}</p>
+                    <p className="text-xs text-gray-400 font-medium mt-1.5">{cfg.label}</p>
                   </div>
-                </div>
+                  <Icon size={16} className={`${cfg.iconColor} opacity-30`} />
+                </button>
               );
             })}
           </div>
 
-          {/* Filters + View Toggle */}
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-gray-400 uppercase tracking-wider">
-              <SlidersHorizontal size={13} /> Filters
+          {/* ── Toolbar ── */}
+          <div className="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3 flex flex-wrap items-center gap-3">
+            <SlidersHorizontal size={13} className="text-gray-300 flex-shrink-0" />
+
+            {/* Section pills */}
+            <div className="flex gap-1.5 flex-wrap">
+              <button onClick={() => setFilterSection('all')}
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${filterSection === 'all' ? 'bg-gray-900 text-white' : 'text-gray-500 hover:bg-gray-100'}`}>
+                All Sections
+              </button>
+              {SECTIONS.map(sec => {
+                const sc   = SECTION_CONFIG[sec];
+                const Icon = sc.icon;
+                return (
+                  <button key={sec} onClick={() => setFilterSection(filterSection === sec ? 'all' : sec)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                      filterSection === sec ? 'bg-gray-900 text-white' : 'text-gray-500 hover:bg-gray-100'
+                    }`}>
+                    <Icon size={11} /> {sc.label}
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="relative">
-              <select value={filterSection} onChange={e => setFilterSection(e.target.value)}
-                className="border border-gray-200 rounded-xl pl-3.5 pr-8 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white transition-all hover:border-gray-300 cursor-pointer appearance-none">
-                <option value="all">All Sections</option>
-                {SECTIONS.map(s => <option key={s} value={s}>{SECTION_CONFIG[s].label}</option>)}
-              </select>
-              <ChevronDown size={13} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-300 pointer-events-none" />
-            </div>
+            <div className="hidden sm:block w-px h-4 bg-gray-100 mx-1" />
 
+            {/* Status dropdown */}
             <div className="relative">
               <select value={filterStatus} onChange={e => setFilterStatus(e.target.value)}
-                className="border border-gray-200 rounded-xl pl-3.5 pr-8 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white transition-all hover:border-gray-300 cursor-pointer appearance-none">
+                className="border border-gray-200 rounded-lg pl-3 pr-8 py-2 text-xs font-semibold text-gray-600 bg-white focus:outline-none focus:ring-2 focus:ring-orange-400 hover:border-gray-300 cursor-pointer appearance-none">
                 <option value="all">All Statuses</option>
                 {STATUSES.map(s => <option key={s} value={s}>{STATUS_CONFIG[s].label}</option>)}
               </select>
-              <ChevronDown size={13} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-300 pointer-events-none" />
+              <ChevronDown size={12} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
             </div>
 
-            <div className="ml-auto flex items-center gap-1 bg-gray-100 p-1 rounded-xl">
-              <button onClick={() => setViewMode('grid')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${
-                  viewMode === 'grid' ? 'bg-white shadow-sm text-gray-800' : 'text-gray-400 hover:text-gray-600'
-                }`}>
-                <LayoutGrid size={14} /> Grid
-              </button>
-              <button onClick={() => setViewMode('list')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${
-                  viewMode === 'list' ? 'bg-white shadow-sm text-gray-800' : 'text-gray-400 hover:text-gray-600'
-                }`}>
-                <List size={14} /> List
-              </button>
+            {/* View toggle */}
+            <div className="ml-auto flex items-center gap-0.5 bg-gray-100 p-0.5 rounded-lg">
+              {[['grid', LayoutGrid], ['list', List]].map(([mode, Icon]) => (
+                <button key={mode} onClick={() => setViewMode(mode)}
+                  className={`p-2 rounded-md transition-all ${viewMode === mode ? 'bg-white shadow-sm text-gray-800' : 'text-gray-400 hover:text-gray-600'}`}>
+                  <Icon size={14} />
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Content */}
+          {/* ── Content ── */}
           {loading ? (
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm text-center py-20">
-              <div className="w-12 h-12 bg-orange-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <Loader2 size={24} className="text-orange-500 animate-spin" />
-              </div>
-              <p className="text-sm font-medium text-gray-400">Loading tables...</p>
+            <div className="bg-white rounded-xl border border-gray-100 shadow-sm py-24 flex flex-col items-center gap-3">
+              <Loader2 size={20} className="text-orange-400 animate-spin" />
+              <p className="text-sm text-gray-400">Loading tables...</p>
             </div>
+
           ) : filtered.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm text-center py-20">
-              <div className="w-14 h-14 bg-gray-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <Armchair size={26} className="text-gray-200" />
+            <div className="bg-white rounded-xl border border-gray-100 shadow-sm py-24 flex flex-col items-center gap-3">
+              <div className="w-12 h-12 bg-gray-50 rounded-xl border border-gray-100 flex items-center justify-center">
+                <Armchair size={20} className="text-gray-300" />
               </div>
               <p className="text-sm font-semibold text-gray-400">No tables found</p>
-              <button onClick={openAdd} className="inline-flex items-center gap-1.5 text-orange-500 text-sm font-semibold hover:text-orange-600 mt-3">
-                <Plus size={14} /> Add your first table
+              <button onClick={openAdd} className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-500 hover:text-orange-600 mt-1">
+                <Plus size={13} /> Add your first table
               </button>
             </div>
+
           ) : viewMode === 'grid' ? (
 
-            /* ── GRID VIEW ── */
-            <div className="space-y-6">
+            /* ── GRID ── */
+            <div className="space-y-7">
               {SECTIONS.filter(sec => filterSection === 'all' || filterSection === sec).map(sec => {
-                const sectionTables = filtered.filter(t => t.section === sec);
-                if (sectionTables.length === 0) return null;
-                const SecIcon = SECTION_CONFIG[sec].icon;
+                const secTables = filtered.filter(t => t.section === sec);
+                if (!secTables.length) return null;
+                const sc   = SECTION_CONFIG[sec];
+                const Icon = sc.icon;
                 return (
                   <div key={sec}>
-                    <div className="flex items-center gap-2.5 mb-3">
-                      <div className={`w-7 h-7 ${SECTION_CONFIG[sec].bg} rounded-lg flex items-center justify-center`}>
-                        <SecIcon size={14} className={SECTION_CONFIG[sec].color} />
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className={`w-6 h-6 ${sc.bg} rounded-md flex items-center justify-center flex-shrink-0`}>
+                        <Icon size={12} className={sc.textColor} />
                       </div>
-                      <h3 className="text-sm font-bold text-gray-700">{SECTION_CONFIG[sec].label} Section</h3>
-                      <span className="text-xs font-semibold bg-gray-100 text-gray-400 px-2.5 py-1 rounded-full">{sectionTables.length} tables</span>
+                      <span className="text-xs font-bold uppercase tracking-widest text-gray-500">{sc.label}</span>
+                      <div className="flex-1 h-px bg-gray-100" />
+                      <span className="text-xs text-gray-400">{secTables.length}</span>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
-                      {sectionTables.map(table => {
-                        const cfg = STATUS_CONFIG[table.status];
+                      {secTables.map(table => {
+                        const cfg        = STATUS_CONFIG[table.status];
                         const StatusIcon = cfg.icon;
                         return (
                           <div key={table.id}
-                            className={`bg-gradient-to-br ${cfg.cardBg} border-2 ${cfg.border} rounded-2xl p-4 flex flex-col items-center gap-2.5 transition-all hover:shadow-lg ${cfg.glow} cursor-pointer relative group active:scale-95`}
-                            onClick={() => setStatusModal({ id: table.id, current: table.status, number: table.table_number })}>
+                            onClick={() => setStatusModal({ id: table.id, current: table.status, number: table.table_number })}
+                            className="relative bg-white border border-gray-100 rounded-xl p-4 flex flex-col items-center gap-2.5 cursor-pointer hover:shadow-md hover:border-gray-200 transition-all group active:scale-[0.97] shadow-sm">
 
                             {/* Status dot */}
-                            <div className={`absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full ${cfg.dot} shadow-sm`} />
+                            <span className={`absolute top-3 right-3 w-2 h-2 rounded-full ${cfg.dot}`} />
 
-                            <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm">
-                              <Armchair size={22} className="text-gray-500" />
+                            <div className="w-11 h-11 bg-gray-50 rounded-xl flex items-center justify-center border border-gray-100 group-hover:bg-gray-100 transition-colors">
+                              <Armchair size={19} className="text-gray-400" />
                             </div>
+
                             <div className="text-center">
                               <p className="font-bold text-gray-800 text-sm">Table {table.table_number}</p>
-                              <p className="text-xs text-gray-400 flex items-center justify-center gap-1 mt-0.5">
-                                <Users size={10} /> {table.capacity} seats
+                              <p className="text-xs text-gray-400 mt-0.5 flex items-center justify-center gap-1">
+                                <Users size={9} /> {table.capacity}
                               </p>
                             </div>
-                            <span className={`inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-semibold ${cfg.badge}`}>
-                              <StatusIcon size={10} className={cfg.iconColor} />
+
+                            <span className={`text-xs px-2.5 py-1 rounded-full font-semibold ${cfg.badge}`}>
                               {cfg.label}
                             </span>
 
                             {/* Hover actions */}
-                            <div className="hidden group-hover:flex gap-1.5 mt-0.5">
-                              <button
-                                onClick={e => { e.stopPropagation(); openEdit(table); }}
-                                className="inline-flex items-center gap-1 text-xs bg-white border border-gray-200 hover:bg-blue-50 hover:border-blue-200 text-gray-600 hover:text-blue-600 px-2 py-1.5 rounded-lg transition-all font-semibold shadow-sm"
-                              >
-                                <Pencil size={10} /> Edit
+                            <div className="hidden group-hover:flex items-center gap-1">
+                              <button onClick={e => { e.stopPropagation(); openEdit(table); }}
+                                className="p-1.5 rounded-md bg-gray-100 hover:bg-blue-50 hover:text-blue-600 text-gray-400 transition-colors">
+                                <Pencil size={11} />
                               </button>
-                              <button
-                                onClick={e => { e.stopPropagation(); handleDelete(table.id, table.table_number); }}
-                                className="inline-flex items-center gap-1 text-xs bg-white border border-red-200 hover:bg-red-50 text-red-500 px-2 py-1.5 rounded-lg transition-all font-semibold shadow-sm"
-                              >
-                                <Trash2 size={10} />
+                              <button onClick={e => { e.stopPropagation(); handleDelete(table.id, table.table_number); }}
+                                className="p-1.5 rounded-md bg-gray-100 hover:bg-red-50 hover:text-red-500 text-gray-400 transition-colors">
+                                <Trash2 size={11} />
                               </button>
                             </div>
                           </div>
@@ -299,69 +306,63 @@ export default function TablesPage() {
 
           ) : (
 
-            /* ── LIST VIEW ── */
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            /* ── LIST ── */
+            <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
               <table className="w-full">
                 <thead>
-                  <tr className="bg-gray-50/80 border-b border-gray-100">
+                  <tr className="border-b border-gray-100 bg-gray-50/60">
                     {['#', 'Table', 'Section', 'Capacity', 'Status', 'Actions'].map(h => (
-                      <th key={h} className="text-left px-4 py-3 text-xs font-bold text-gray-400 uppercase tracking-wider whitespace-nowrap">{h}</th>
+                      <th key={h} className="text-left px-4 py-3.5 text-xs font-semibold uppercase tracking-wider text-gray-400 whitespace-nowrap">{h}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-50">
+                <tbody>
                   {filtered.map((table, i) => {
-                    const cfg = STATUS_CONFIG[table.status];
-                    const StatusIcon = cfg.icon;
-                    const sc = SECTION_CONFIG[table.section];
-                    const SectionIcon = sc?.icon;
+                    const cfg  = STATUS_CONFIG[table.status];
+                    const sc   = SECTION_CONFIG[table.section];
+                    const SIcon = sc?.icon;
                     return (
-                      <tr key={table.id} className="hover:bg-orange-50/20 transition-colors group">
-                        <td className="px-4 py-3.5 text-xs font-semibold text-gray-300">{i + 1}</td>
-                        <td className="px-4 py-3.5">
+                      <tr key={table.id} className={`border-b border-gray-50 last:border-0 hover:bg-gray-50/50 transition-colors group ${cfg.rowBg}`}>
+                        <td className="px-4 py-4 w-8 text-xs font-medium text-gray-300">{i + 1}</td>
+                        <td className="px-4 py-4">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center">
-                              <Armchair size={15} className="text-gray-500" />
+                            <div className="w-8 h-8 bg-gray-50 border border-gray-100 rounded-lg flex items-center justify-center">
+                              <Armchair size={14} className="text-gray-400" />
                             </div>
-                            <span className="font-bold text-gray-800 text-sm group-hover:text-orange-600 transition-colors">Table {table.table_number}</span>
+                            <span className="text-sm font-semibold text-gray-800">Table {table.table_number}</span>
                           </div>
                         </td>
-                        <td className="px-4 py-3.5">
-                          <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg ${sc?.bg} ${sc?.color}`}>
-                            {SectionIcon && <SectionIcon size={11} />}
-                            {sc?.label}
+                        <td className="px-4 py-4">
+                          {sc && SIcon && (
+                            <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-md ${sc.bg} ${sc.textColor}`}>
+                              <SIcon size={10} /> {sc.label}
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-4 py-4">
+                          <span className="inline-flex items-center gap-1.5 text-xs text-gray-500 font-medium">
+                            <Users size={10} className="text-gray-300" /> {table.capacity} seats
                           </span>
                         </td>
-                        <td className="px-4 py-3.5">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-600 bg-gray-50 border border-gray-200 px-2.5 py-1.5 rounded-lg">
-                            <Users size={11} className="text-gray-400" /> {table.capacity} seats
-                          </span>
-                        </td>
-                        <td className="px-4 py-3.5">
+                        <td className="px-4 py-4">
                           <span className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-full font-semibold ${cfg.badge}`}>
-                            <div className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
+                            <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
                             {cfg.label}
                           </span>
                         </td>
-                        <td className="px-4 py-3.5">
-                          <div className="flex items-center gap-2">
-                            <button
-                              onClick={() => setStatusModal({ id: table.id, current: table.status, number: table.table_number })}
-                              className="inline-flex items-center gap-1.5 text-xs bg-orange-50 hover:bg-orange-100 text-orange-600 border border-orange-200 px-2.5 py-1.5 rounded-lg transition-all font-semibold active:scale-95"
-                            >
-                              <RefreshCw size={11} /> Status
+                        <td className="px-4 py-4">
+                          <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onClick={() => setStatusModal({ id: table.id, current: table.status, number: table.table_number })}
+                              className="inline-flex items-center gap-1.5 text-xs bg-white border border-gray-200 hover:border-orange-300 hover:text-orange-600 text-gray-600 px-2.5 py-1.5 rounded-lg font-semibold transition-all shadow-sm">
+                              <RefreshCw size={10} /> Status
                             </button>
-                            <button
-                              onClick={() => openEdit(table)}
-                              className="inline-flex items-center gap-1.5 text-xs bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 px-2.5 py-1.5 rounded-lg transition-all font-semibold active:scale-95"
-                            >
-                              <Pencil size={11} /> Edit
+                            <button onClick={() => openEdit(table)}
+                              className="inline-flex items-center gap-1.5 text-xs bg-white border border-gray-200 hover:border-blue-300 hover:text-blue-600 text-gray-600 px-2.5 py-1.5 rounded-lg font-semibold transition-all shadow-sm">
+                              <Pencil size={10} /> Edit
                             </button>
-                            <button
-                              onClick={() => handleDelete(table.id, table.table_number)}
-                              className="inline-flex items-center gap-1.5 text-xs bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-2.5 py-1.5 rounded-lg transition-all font-semibold active:scale-95"
-                            >
-                              <Trash2 size={11} /> Delete
+                            <button onClick={() => handleDelete(table.id, table.table_number)}
+                              className="p-1.5 bg-white border border-gray-200 hover:border-red-200 hover:text-red-500 text-gray-400 rounded-lg transition-all shadow-sm">
+                              <Trash2 size={11} />
                             </button>
                           </div>
                         </td>
@@ -370,89 +371,93 @@ export default function TablesPage() {
                   })}
                 </tbody>
               </table>
+              <div className="px-4 py-3 border-t border-gray-50 bg-gray-50/50 flex items-center justify-between">
+                <span className="text-xs text-gray-400">{filtered.length} table{filtered.length !== 1 ? 's' : ''} shown</span>
+                <div className="flex items-center gap-4">
+                  {STATUSES.filter(s => counts[s] > 0).map(s => (
+                    <span key={s} className="flex items-center gap-1.5 text-xs text-gray-400">
+                      <span className={`w-1.5 h-1.5 rounded-full ${STATUS_CONFIG[s].dot}`} />
+                      {counts[s]} {STATUS_CONFIG[s].label}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
         </div>
 
         {/* ── ADD / EDIT MODAL ── */}
         {showModal && (
-          <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md">
+          <div className="fixed inset-0 bg-black/25 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-2xl shadow-xl border border-gray-100 w-full max-w-md">
               <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center shadow-sm">
-                    {editId ? <Pencil size={14} className="text-white" /> : <Plus size={16} className="text-white" />}
-                  </div>
-                  <div>
-                    <h2 className="text-base font-bold text-gray-800">{editId ? 'Edit Table' : 'Add New Table'}</h2>
-                    <p className="text-xs text-gray-400">{editId ? 'Update table details' : 'Configure your new table'}</p>
-                  </div>
+                <div>
+                  <h2 className="text-base font-bold text-gray-900">{editId ? 'Edit Table' : 'New Table'}</h2>
+                  <p className="text-xs text-gray-400 mt-0.5">{editId ? 'Update configuration' : 'Add to your floor plan'}</p>
                 </div>
-                <button onClick={closeModal} className="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-all">
-                  <X size={15} />
+                <button onClick={closeModal} className="w-7 h-7 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-500 transition-colors">
+                  <X size={13} />
                 </button>
               </div>
 
               <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
                 {error && (
-                  <div className="flex items-center gap-2.5 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm">
-                    <AlertTriangle size={15} className="flex-shrink-0" /> {error}
+                  <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 px-3.5 py-2.5 rounded-lg text-xs font-medium">
+                    <AlertTriangle size={13} className="flex-shrink-0" /> {error}
                   </div>
                 )}
 
                 <div>
-                  <label className="flex items-center gap-1.5 text-xs font-bold text-gray-500 uppercase tracking-wide mb-1.5">
-                    <Tag size={11} className="text-gray-400" /> Table Number / Name *
-                  </label>
-                  <input type="text" value={form.table_number} onChange={e => setForm({ ...form, table_number: e.target.value })}
-                    className={inputClass} placeholder="e.g. T1, 01, VIP-1" required />
+                  <label className="block text-xs font-semibold text-gray-600 mb-1.5">Table Number / Name *</label>
+                  <input type="text" value={form.table_number}
+                    onChange={e => setForm({ ...form, table_number: e.target.value })}
+                    className={inputCls} placeholder="e.g. T1, 01, VIP-1" required />
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="flex items-center gap-1.5 text-xs font-bold text-gray-500 uppercase tracking-wide mb-1.5">
-                      <Users size={11} className="text-gray-400" /> Capacity (seats)
-                    </label>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1.5">Capacity (seats)</label>
                     <input type="number" min="1" max="20" value={form.capacity}
                       onChange={e => setForm({ ...form, capacity: parseInt(e.target.value) })}
-                      className={inputClass} />
+                      className={inputCls} />
                   </div>
                   <div>
-                    <label className="flex items-center gap-1.5 text-xs font-bold text-gray-500 uppercase tracking-wide mb-1.5">
-                      <Home size={11} className="text-gray-400" /> Section
-                    </label>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1.5">Section</label>
                     <div className="relative">
-                      <select value={form.section} onChange={e => setForm({ ...form, section: e.target.value })} className={selectClass + ' pr-8'}>
+                      <select value={form.section}
+                        onChange={e => setForm({ ...form, section: e.target.value })}
+                        className={selectCls + ' pr-8'}>
                         {SECTIONS.map(s => <option key={s} value={s}>{SECTION_CONFIG[s].label}</option>)}
                       </select>
-                      <ChevronDown size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-300 pointer-events-none" />
+                      <ChevronDown size={12} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
                     </div>
                   </div>
                 </div>
 
                 {/* Section preview */}
-                {form.section && (
-                  <div className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border ${SECTION_CONFIG[form.section]?.bg} border-gray-100`}>
-                    {(() => { const Icon = SECTION_CONFIG[form.section]?.icon; return Icon ? <Icon size={15} className={SECTION_CONFIG[form.section]?.color} /> : null; })()}
-                    <span className={`text-xs font-semibold ${SECTION_CONFIG[form.section]?.color}`}>
-                      Table will be placed in the {SECTION_CONFIG[form.section]?.label} section
-                    </span>
-                  </div>
-                )}
+                {(() => {
+                  const sc   = SECTION_CONFIG[form.section];
+                  const Icon = sc?.icon;
+                  return (
+                    <div className="flex items-center gap-2 px-3.5 py-2.5 bg-gray-50 border border-gray-100 rounded-lg">
+                      {Icon && <Icon size={13} className={sc.textColor} />}
+                      <span className="text-xs text-gray-500">Placed in <strong className="text-gray-700 font-semibold">{sc?.label}</strong> section</span>
+                    </div>
+                  );
+                })()}
 
-                <div className="flex gap-3 pt-1">
+                <div className="flex gap-2.5 pt-1">
                   <button type="button" onClick={closeModal}
-                    className="flex-1 inline-flex items-center justify-center gap-2 border border-gray-200 text-gray-600 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-50 transition-all">
-                    <X size={14} /> Cancel
+                    className="flex-1 py-2.5 rounded-lg text-sm font-semibold text-gray-600 bg-gray-100 hover:bg-gray-200 transition-colors">
+                    Cancel
                   </button>
                   <button type="submit" disabled={saving}
-                    className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 disabled:opacity-60 text-white py-2.5 rounded-xl text-sm font-semibold transition-all shadow-sm shadow-orange-200 active:scale-95">
+                    className="flex-1 inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 disabled:opacity-50 text-white py-2.5 rounded-lg text-sm font-semibold transition-all active:scale-95">
                     {saving
-                      ? <><Loader2 size={14} className="animate-spin" /> Saving...</>
+                      ? <><Loader2 size={13} className="animate-spin" /> Saving...</>
                       : editId
-                      ? <><Save size={14} /> Update Table</>
-                      : <><Plus size={14} /> Add Table</>
-                    }
+                      ? <><Save size={13} /> Update</>
+                      : <><Plus size={13} /> Add Table</>}
                   </button>
                 </div>
               </form>
@@ -460,41 +465,36 @@ export default function TablesPage() {
           </div>
         )}
 
-        {/* ── CHANGE STATUS MODAL ── */}
+        {/* ── STATUS MODAL ── */}
         {statusModal && (
-          <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm">
-              <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-orange-50 rounded-xl flex items-center justify-center">
-                    <RefreshCw size={15} className="text-orange-500" />
-                  </div>
-                  <div>
-                    <h2 className="text-base font-bold text-gray-800">Change Status</h2>
-                    <p className="text-xs text-gray-400">Table {statusModal.number}</p>
-                  </div>
+          <div className="fixed inset-0 bg-black/25 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-2xl shadow-xl border border-gray-100 w-full max-w-xs">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+                <div>
+                  <h2 className="text-sm font-bold text-gray-900">Change Status</h2>
+                  <p className="text-xs text-gray-400 mt-0.5">Table {statusModal.number}</p>
                 </div>
-                <button onClick={() => setStatusModal(null)} className="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-all">
-                  <X size={15} />
+                <button onClick={() => setStatusModal(null)} className="w-7 h-7 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-500 transition-colors">
+                  <X size={13} />
                 </button>
               </div>
-              <div className="px-5 py-4 grid grid-cols-2 gap-3">
+              <div className="p-4 grid grid-cols-2 gap-2">
                 {STATUSES.map(s => {
-                  const cfg = STATUS_CONFIG[s];
-                  const Icon = cfg.icon;
-                  const isActive = statusModal.current === s;
+                  const cfg    = STATUS_CONFIG[s];
+                  const Icon   = cfg.icon;
+                  const active = statusModal.current === s;
                   return (
                     <button key={s} onClick={() => handleStatusChange(statusModal.id, s)}
-                      className={`flex flex-col items-center gap-2.5 p-4 rounded-2xl border-2 transition-all active:scale-95 ${
-                        isActive ? `${cfg.bg} ${cfg.border} shadow-md ${cfg.glow}` : 'border-gray-100 hover:border-gray-300 bg-gray-50 hover:bg-white'
+                      className={`flex items-center gap-2.5 px-3.5 py-3 rounded-xl border text-left transition-all active:scale-[0.97] ${
+                        active
+                          ? 'border-gray-900 bg-gray-900 shadow-sm'
+                          : 'border-gray-100 bg-gray-50 hover:bg-white hover:border-gray-200 hover:shadow-sm'
                       }`}>
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${isActive ? 'bg-white shadow-sm' : 'bg-white border border-gray-100'}`}>
-                        <Icon size={18} className={isActive ? cfg.iconColor : 'text-gray-300'} />
+                      <Icon size={14} className={active ? 'text-white' : cfg.iconColor} />
+                      <div className="min-w-0">
+                        <p className={`text-xs font-bold ${active ? 'text-white' : 'text-gray-700'}`}>{cfg.label}</p>
+                        {active && <p className="text-xs text-gray-400 mt-0.5">Current</p>}
                       </div>
-                      <span className={`text-xs font-bold ${isActive ? 'text-gray-800' : 'text-gray-500'}`}>{cfg.label}</span>
-                      {isActive && (
-                        <span className="text-xs text-gray-400 bg-white border border-gray-100 px-2 py-0.5 rounded-full font-medium">Current</span>
-                      )}
                     </button>
                   );
                 })}

@@ -21,8 +21,8 @@ async function handler(req, res) {
         WHERE 1=1
       `;
       const params = [];
-      if (status)     { query += ' AND o.status = ?';      params.push(status); }
-      if (order_type) { query += ' AND o.order_type = ?';  params.push(order_type); }
+      if (status)     { query += ' AND o.status = ?';           params.push(status); }
+      if (order_type) { query += ' AND o.order_type = ?';       params.push(order_type); }
       if (date)       { query += ' AND DATE(o.created_at) = ?'; params.push(date); }
       query += ' GROUP BY o.id ORDER BY o.created_at DESC';
 
@@ -35,8 +35,19 @@ async function handler(req, res) {
   }
 
   if (req.method === 'POST') {
-    const { order_type, table_id, customer_name, customer_phone, items, notes, tax_rate } = req.body;
-    if (!items || items.length === 0) return res.status(400).json({ message: 'Order must have at least one item' });
+    const {
+      order_type, table_id,
+      customer_name, customer_phone,
+      delivery_address, delivery_area, delivery_fee, delivery_notes,
+      items, notes, tax_rate,
+    } = req.body;
+
+    if (!items || items.length === 0) {
+      return res.status(400).json({ message: 'Order must have at least one item' });
+    }
+    if (order_type === 'delivery' && !delivery_address) {
+      return res.status(400).json({ message: 'Delivery address is required for delivery orders' });
+    }
 
     const conn = await pool.getConnection();
     try {
@@ -49,35 +60,60 @@ async function handler(req, res) {
       // Handle customer
       let customer_id = null;
       if (customer_name) {
-        const [existCust] = await conn.query('SELECT id FROM customers WHERE phone = ?', [customer_phone || '']);
-        if (existCust.length > 0) {
+        const [existCust] = await conn.query(
+          'SELECT id FROM customers WHERE phone = ? AND phone IS NOT NULL AND phone != ""',
+          [customer_phone || '']
+        );
+        if (existCust.length > 0 && customer_phone) {
           customer_id = existCust[0].id;
+          // Update address if delivery
+          if (order_type === 'delivery' && delivery_address) {
+            await conn.query('UPDATE customers SET address = ? WHERE id = ?', [delivery_address, customer_id]);
+          }
         } else {
           const [custResult] = await conn.query(
-            'INSERT INTO customers (name, phone) VALUES (?, ?)',
-            [customer_name, customer_phone || null]
+            'INSERT INTO customers (name, phone, address) VALUES (?, ?, ?)',
+            [customer_name, customer_phone || null, delivery_address || null]
           );
           customer_id = custResult.insertId;
         }
       }
 
       // Calculate totals
-      const subtotal = items.reduce((sum, item) => sum + (parseFloat(item.price) * parseInt(item.quantity)), 0);
-      const tax      = parseFloat(tax_rate || 0);
-      const tax_amount = parseFloat(((subtotal * tax) / 100).toFixed(2));
-      const total_amount = parseFloat((subtotal + tax_amount).toFixed(2));
+      const subtotal      = items.reduce((sum, item) => sum + (parseFloat(item.price) * parseInt(item.quantity)), 0);
+      const tax           = parseFloat(tax_rate || 0);
+      const tax_amount    = parseFloat(((subtotal * tax) / 100).toFixed(2));
+      const dFee          = parseFloat(delivery_fee || 0);
+      const total_amount  = parseFloat((subtotal + tax_amount + dFee).toFixed(2));
 
       // Update table status if dine_in
       if (order_type === 'dine_in' && table_id) {
         await conn.query('UPDATE restaurant_tables SET status = "occupied" WHERE id = ?', [table_id]);
       }
 
-      // Create order
-      const [orderResult] = await conn.query(
-        `INSERT INTO orders (order_number, order_type, table_id, customer_id, status, subtotal, tax_amount, total_amount, notes)
-         VALUES (?, ?, ?, ?, 'pending', ?, ?, ?, ?)`,
-        [order_number, order_type || 'dine_in', table_id || null, customer_id, subtotal, tax_amount, total_amount, notes || null]
-      );
+      // Create order — handle missing delivery columns gracefully
+      let orderResult;
+      try {
+        [orderResult] = await conn.query(
+          `INSERT INTO orders 
+            (order_number, order_type, table_id, customer_id, status, subtotal, tax_amount, total_amount, notes, delivery_address, delivery_area, delivery_fee, delivery_notes)
+           VALUES (?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            order_number, order_type || 'dine_in', table_id || null, customer_id,
+            subtotal, tax_amount, total_amount, notes || null,
+            delivery_address || null, delivery_area || null, dFee, delivery_notes || null,
+          ]
+        );
+      } catch (colErr) {
+        // Fallback if delivery columns don't exist yet (migration not run)
+        [orderResult] = await conn.query(
+          `INSERT INTO orders 
+            (order_number, order_type, table_id, customer_id, status, subtotal, tax_amount, total_amount, notes)
+           VALUES (?, ?, ?, ?, 'pending', ?, ?, ?, ?)`,
+          [order_number, order_type || 'dine_in', table_id || null, customer_id, subtotal, tax_amount, total_amount, notes || null]
+        );
+      }
+
       const order_id = orderResult.insertId;
 
       // Insert order items
